@@ -77,6 +77,9 @@
 #define CHASSISMotor_set(val, id)    DJIMotor_Set(val, id)
 #define CHASSISMotor_get_data(id)    DJIMotor_GetData(id)
 
+/* 底盘总开关：0=禁用（四轮持续下发零电流），1=正常控制 */
+#define CHASSIS_ENABLE               0U
+
 
 /*电机参数*/
 #define CHASSISMOTOR_MAX_CURRENT MAX_CURRENT

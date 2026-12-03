@@ -227,13 +227,20 @@ void Chassis_Controller()
  */
 void Chassis_Tasks(void)
 {
-
+#if (CHASSIS_ENABLE == 0U)
+    /* 禁用底盘时持续下发零电流，避免残留目标值或旧电流使底盘运动 */
+    CHASSISMotor_set(0.0f, WHEEL_FL);
+    CHASSISMotor_set(0.0f, WHEEL_FR);
+    CHASSISMotor_set(0.0f, WHEEL_BL);
+    CHASSISMotor_set(0.0f, WHEEL_BR);
+#else
     // 底盘数据更新
     Chassis_Updater();
     // 底盘运动解算
     Chassis_Calculater();
     // 底盘电机控制
     Chassis_Controller();
+#endif
 }
 
 /*--------------------------------- 目标值设置 ---------------------------------*/

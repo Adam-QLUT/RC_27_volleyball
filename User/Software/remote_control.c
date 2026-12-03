@@ -54,8 +54,8 @@ void FSI6XtoRCdata()
 {
     RC_data.rc.ch[0] = FSI6X_data.CH1;
     RC_data.rc.ch[1] = FSI6X_data.CH2;
-    RC_data.rc.ch[2] = FSI6X_data.CH4;
-    RC_data.rc.ch[3] = FSI6X_data.CH3;
+    RC_data.rc.ch[2] = FSI6X_data.CH3;
+    RC_data.rc.ch[3] = FSI6X_data.CH4;
 
     for (int i = 0; i < 4; i++) // 死区判断
     {
